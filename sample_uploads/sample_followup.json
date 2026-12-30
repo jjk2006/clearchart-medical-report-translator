@@ -1,0 +1,9 @@
+{
+  "report_type": "Follow-up Chemistry",
+  "findings": "Mild hyperlipidemia and benign renal cyst. No biliary obstruction.",
+  "labs": {
+    "Glucose": "104 mg/dL (Ref: 70-99) H",
+    "ALT": "32 U/L (Ref: 7-35)",
+    "Triglycerides": "185 mg/dL (Ref: <150) H"
+  }
+}

@@ -1,0 +1,20 @@
+OUTPATIENT LAB & RADIOLOGY REPORT
+Patient: Demo Upload Patient (Fictional)
+
+FINDINGS:
+Mild hepatomegaly with moderate hepatic steatosis.
+No pneumothorax is seen. Mediastinum is unremarkable.
+
+LAB RESULTS:
+Glucose, Fasting: 118 mg/dL (Ref: 70-99) H
+HbA1c: 6.1 % (Ref: 4.0-5.6) H
+LDL Cholesterol: 158 mg/dL (Ref: <100) H
+HDL Cholesterol: 48 mg/dL (Ref: >=40)
+ALT: 58 U/L (Ref: 7-35) H
+AST: 42 U/L (Ref: 10-35) H
+Vitamin D, 25-OH: 19 ng/mL (Ref: 30-100) L
+TSH: 1.9 uIU/mL (Ref: 0.4-4.0)
+
+MEDICATIONS:
+- Metformin 500 mg PO BID with meals
+- Vitamin D3 2000 IU PO QD

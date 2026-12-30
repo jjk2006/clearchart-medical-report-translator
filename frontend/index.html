@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearChart — Patient-Friendly Medical Report Translator</title>
+  <meta name="description" content="Translate complex medical reports into calm, plain English with visual lab range bars, an interactive FAQ chatbot, and printable doctor visit questions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230d9488'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M18 9v18M9 18h18' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Ambient Soft Backdrop -->
+  <div class="ambient-bg no-print" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" title="Back to Translator Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-text">Clear<strong>Chart</strong></span>
+          <span class="brand-sub">Medical Translator</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="translator" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Translator
+        </button>
+        <button class="nav-tab" data-view="glossary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Glossary
+        </button>
+        <button class="nav-tab" data-view="history" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          History <span class="nav-count" id="historyCount" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="fontSizeBtn" type="button" title="Toggle larger text for readability" aria-label="Toggle text size">A+</button>
+        <button class="icon-btn" id="themeBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="AI & Privacy Settings" aria-label="Open Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <!-- ==================== VIEW 1: TRANSLATOR ==================== -->
+    <section id="view-translator" class="view active">
+      <!-- INPUT STAGE -->
+      <div id="inputStage" class="input-stage">
+        <div class="hero animate-fade-up">
+          <div class="privacy-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="privacyBadgeText">Processed locally — your report stays private on your device</span>
+          </div>
+          <h1>Understand your medical report in <span class="text-gradient">plain English.</span></h1>
+          <p class="hero-sub">
+            Paste or upload lab results, X-ray notes, ultrasounds, or discharge summaries. ClearChart translates medical jargon, visualizes lab ranges, prepares questions for your doctor, and answers follow-up questions instantly.
+          </p>
+          <div class="trust-row" aria-label="Key guarantees">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              30+ Labs &amp; 120+ Terms
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              PDF, TXT, CSV &amp; JSON
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero API Keys Required
+            </span>
+          </div>
+        </div>
+
+        <div class="input-card animate-fade-up delay-1">
+          <div class="input-card-header">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a medical report file">
+              <input type="file" id="fileInput" accept=".txt,.csv,.json,.pdf,.md" hidden />
+              <span class="drop-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </span>
+              <div class="drop-copy">
+                <strong>Upload a report <span class="drop-sub-cta">or drag &amp; drop here</span></strong>
+                <span class="drop-hint">Supports PDF, TXT, CSV, or JSON — up to 5 MB</span>
+              </div>
+              <button class="btn btn-outline btn-sm" id="browseBtn" type="button">Choose File</button>
+            </div>
+          </div>
+
+          <div class="textarea-wrap">
+            <label for="reportInput" class="sr-only">Paste medical report text</label>
+            <textarea
+              id="reportInput"
+              placeholder="Or paste your medical report text here (e.g., lab panel, radiology findings, impression, discharge summary)..."
+              rows="9"
+            ></textarea>
+            <button class="clear-text-btn" id="clearInputBtn" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="input-footer">
+            <div class="level-picker" role="group" aria-label="Reading level">
+              <span class="level-label">Reading level</span>
+              <button class="level-pill active" data-level="simple" type="button">Simple</button>
+              <button class="level-pill" data-level="standard" type="button">Standard</button>
+              <button class="level-pill" data-level="detailed" type="button">Detailed</button>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-shine" id="translateBtn" type="button">
+              Translate Report
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+          <div id="inputError" class="inline-alert alert-error" role="alert" hidden></div>
+          <div id="inputWarning" class="inline-alert alert-warn" role="status" hidden></div>
+        </div>
+
+        <!-- Sample Reports -->
+        <div class="samples-section animate-fade-up delay-2">
+          <div class="samples-header">
+            <div>
+              <h2>Try a realistic sample report</h2>
+              <span class="section-sub">One click — fully fictional, de-identified clinical examples</span>
+            </div>
+          </div>
+          <div class="samples-grid" id="samplesGrid"></div>
+        </div>
+
+        <!-- Feature Highlights Strip -->
+        <div class="features-section animate-fade-up delay-3" aria-label="How ClearChart helps you">
+          <div class="features-grid">
+            <article class="feature-card">
+              <span class="feature-icon teal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <h3>Plain-English Decoding</h3>
+              <p>Click any underlined term in the side-by-side view for instant definitions, severity context, and calming clarity.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <h3>Visual Lab Range Bars</h3>
+              <p>See exactly where each blood value lands—Low, Normal, High, or Critical—plus common reasons results shift.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon warn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <h3>Report-Grounded Chatbot</h3>
+              <p>Ask follow-up questions anytime and get concise answers citing exact lines from your report, ready for your doctor visit.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="disclaimer-bar">
+          <strong>Educational tool only:</strong> ClearChart explains medical terms and lab ranges to help you prepare for conversations with your healthcare team. It does not diagnose conditions, prescribe treatment, or replace advice from a licensed clinician.
+        </div>
+      </div>
+
+      <!-- RESULTS STAGE -->
+      <div id="resultsStage" class="results-stage" hidden>
+        <!-- Results Toolbar -->
+        <div class="results-toolbar no-print">
+          <button class="btn btn-outline btn-sm" id="newReportBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            New Report
+          </button>
+
+          <div class="level-picker compact" role="group" aria-label="Change explanation level">
+            <span class="level-label">Level</span>
+            <button class="level-pill active" data-level-result="simple" type="button">Simple</button>
+            <button class="level-pill" data-level-result="standard" type="button">Standard</button>
+            <button class="level-pill" data-level-result="detailed" type="button">Detailed</button>
+          </div>
+
+          <div class="export-actions">
+            <button class="btn btn-outline btn-sm" id="readAloudBtn" type="button" title="Listen to the plain summary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Read Aloud
+            </button>
+            <button class="btn btn-outline btn-sm" id="copySummaryBtn" type="button">Copy</button>
+            <button class="btn btn-outline btn-sm" id="downloadBtn" type="button">Export .md</button>
+            <button class="btn btn-primary btn-sm" id="printBtn" type="button">Print Doctor Sheet</button>
+          </div>
+        </div>
+
+        <!-- Print-Only Header -->
+        <div class="print-header print-only">
+          <h1>ClearChart — Patient-Friendly Report Summary</h1>
+          <p id="printMeta"></p>
+        </div>
+
+        <!-- Red-Flag Banner -->
+        <div id="redFlagBanner" class="red-flag-banner" role="alert" hidden></div>
+
+        <!-- Upload Notice Banner -->
+        <div id="uploadNotice" class="inline-alert alert-warn no-print" role="status" hidden></div>
+
+        <!-- Overview Header Card -->
+        <div class="overview-card animate-fade-up">
+          <div class="overview-top">
+            <div>
+              <div class="status-badge" id="urgencyBadge"></div>
+              <h2 class="overview-title" id="reportTitle">Your Plain-English Report</h2>
+            </div>
+            <div class="readability-chip" id="readabilityChip" title="Estimated Flesch-Kincaid school grade level"></div>
+          </div>
+          <p class="overview-text" id="overviewText"></p>
+          <div class="stats-row" id="statsRow"></div>
+        </div>
+
+        <!-- Split Workspace: Left Report Tabs + Right Interactive FAQ Chatbot -->
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <div class="sub-tabs no-print" role="tablist" aria-label="Report views">
+              <button class="sub-tab active" data-tab="summary" role="tab" aria-selected="true" type="button">Plain Summary</button>
+              <button class="sub-tab" data-tab="labs" role="tab" aria-selected="false" type="button">Lab Results <span class="tab-badge" id="labsTabBadge">0</span></button>
+              <button class="sub-tab" data-tab="compare" role="tab" aria-selected="false" type="button">Side-by-Side</button>
+              <button class="sub-tab" data-tab="terms" role="tab" aria-selected="false" type="button">Terms Decoded <span class="tab-badge" id="termsTabBadge">0</span></button>
+            </div>
+
+            <!-- Tab 1: Plain Summary -->
+            <div id="tab-summary" class="tab-panel active">
+              <div class="summary-grid">
+                <div class="card card-reassuring">
+                  <div class="card-head">
+                    <span class="dot dot-ok" aria-hidden="true"></span>
+                    <h3>What Looks Good</h3>
+                  </div>
+                  <ul id="reassuringList" class="clean-list"></ul>
+                </div>
+
+                <div class="card card-discuss">
+                  <div class="card-head">
+                    <span class="dot dot-warn" aria-hidden="true"></span>
+                    <h3>Worth Discussing</h3>
+                  </div>
+                  <ul id="discussList" class="clean-list"></ul>
+                </div>
+              </div>
+
+              <div class="card" id="medicationsCard" hidden>
+                <div class="card-head">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+                  <h3>Medications Translated</h3>
+                </div>
+                <div id="medicationsList" class="meds-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head between">
+                  <div class="card-head-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <h3>Doctor Visit Question Checklist</h3>
+                  </div>
+                  <span class="muted-sm">Check off the ones you want to ask</span>
+                </div>
+                <div id="questionsChecklist" class="checklist"></div>
+                <form class="add-question-form no-print" id="addQuestionForm">
+                  <label for="customQuestionInput" class="sr-only">Add your own question</label>
+                  <input type="text" id="customQuestionInput" placeholder="Add your own question for your doctor..." />
+                  <button class="btn btn-outline btn-sm" type="submit">Add</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tab 2: Lab Results -->
+            <div id="tab-labs" class="tab-panel">
+              <div class="lab-toolbar no-print">
+                <div class="filter-chips" id="labFilterChips">
+                  <button class="chip active" data-lab-filter="all" type="button">All</button>
+                  <button class="chip" data-lab-filter="attention" type="button">Needs Attention</button>
+                  <button class="chip" data-lab-filter="normal" type="button">Normal</button>
+                </div>
+                <input type="search" id="labSearchInput" class="search-input sm" placeholder="Filter tests..." aria-label="Filter lab tests" />
+              </div>
+              <div id="labsSummaryBar" class="labs-summary-bar" hidden></div>
+              <div id="labsContainer" class="labs-container"></div>
+            </div>
+
+            <!-- Tab 3: Side-by-Side Translator -->
+            <div id="tab-compare" class="tab-panel">
+              <div class="compare-toolbar no-print">
+                <span class="muted-sm">Click any underlined medical term to see its plain meaning or ask the chatbot.</span>
+                <button class="btn btn-outline btn-sm" id="layoutToggleBtn" type="button">Stack View</button>
+              </div>
+              <div id="compareContainer" class="compare-container"></div>
+            </div>
+
+            <!-- Tab 4: Glossary Hits -->
+            <div id="tab-terms" class="tab-panel">
+              <div id="reportTermsContainer" class="terms-grid"></div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Interactive FAQ Chatbot -->
+          <aside class="chat-panel no-print" id="chatPanel" aria-label="Interactive FAQ Chatbot">
+            <div class="chat-header">
+              <div>
+                <div class="chat-title-row">
+                  <span class="chat-pulse" aria-hidden="true"></span>
+                  <h3>Report FAQ Assistant</h3>
+                </div>
+                <span class="chat-engine-label" id="chatEngineLabel">Local Smart Engine • Report-Grounded</span>
+              </div>
+              <div class="chat-header-btns">
+                <button class="icon-btn sm" id="clearChatBtn" type="button" title="Clear conversation" aria-label="Clear conversation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </button>
+                <button class="icon-btn sm mobile-only" id="closeChatMobileBtn" type="button" title="Close chat" aria-label="Close chat">✕</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+            <div class="chat-suggestions" id="chatSuggestions"></div>
+
+            <form class="chat-input-bar" id="chatForm">
+              <button class="icon-btn sm" id="voiceBtn" type="button" title="Ask by voice" aria-label="Ask by voice" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              </button>
+              <label for="chatInput" class="sr-only">Ask a question about your report</label>
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask about a lab, term, or next step..."
+                autocomplete="off"
+              />
+              <button class="btn btn-primary btn-sm chat-send-btn" type="submit" aria-label="Send message">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+            <p class="chat-disclaimer">Educational explanations only — always verify decisions with your doctor.</p>
+          </aside>
+        </div>
+
+        <!-- Mobile Floating Chat Toggle -->
+        <button class="fab-chat mobile-only no-print" id="openChatMobileBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask Assistant
+        </button>
+
+        <div class="disclaimer-bar subtle">
+          <strong>Medical Disclaimer:</strong> This plain-language translation is provided strictly for educational understanding and does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional about your test results and symptoms.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GLOBAL GLOSSARY ==================== -->
+    <section id="view-glossary" class="view">
+      <div class="page-head animate-fade-up">
+        <h1>Medical Glossary &amp; Lab Guide</h1>
+        <p>Browse plain-English explanations for every medical term, abbreviation, and lab test built into ClearChart.</p>
+      </div>
+      <div class="glossary-controls animate-fade-up delay-1">
+        <input type="search" id="glossarySearch" class="search-input" placeholder="Search terms or labs (e.g., cardiomegaly, HbA1c, PRN, ferritin)..." aria-label="Search glossary" />
+        <div class="filter-chips" id="glossaryTypeChips">
+          <button class="chip active" data-gtype="all" type="button">All</button>
+          <button class="chip" data-gtype="terms" type="button">Medical Terms</button>
+          <button class="chip" data-gtype="labs" type="button">Lab Tests</button>
+        </div>
+      </div>
+      <div id="globalGlossaryGrid" class="glossary-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: HISTORY ==================== -->
+    <section id="view-history" class="view">
+      <div class="page-head between animate-fade-up">
+        <div>
+          <h1>Saved Translations</h1>
+          <p>Stored privately in your browser's local storage. Nothing leaves your computer.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="clearHistoryBtn" type="button">Clear All History</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <span class="brand-icon sm" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <strong>ClearChart</strong>
+        </div>
+        <p>Making complex lab results, radiology impressions, and discharge notes calm and easy for every patient to understand.</p>
+        <div class="footer-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Local-first &amp; privacy-safe by default
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Workspace</h4>
+        <ul>
+          <li><button class="footer-link" data-nav="translator" type="button">Report Translator</button></li>
+          <li><button class="footer-link" data-nav="glossary" type="button">Medical Glossary</button></li>
+          <li><button class="footer-link" data-nav="history" type="button">Saved History</button></li>
+          <li><button class="footer-link" id="footerSettingsBtn" type="button">AI &amp; Privacy Settings</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Supported Formats</h4>
+        <ul>
+          <li>Lab Panels (CBC, CMP, Lipids)</li>
+          <li>Radiology &amp; Ultrasound Notes</li>
+          <li>Discharge Summaries &amp; Rx</li>
+          <li>PDF, TXT, CSV &amp; JSON Uploads</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Safety Note</h4>
+        <p class="footer-note">ClearChart is an educational aid—not a diagnostic service. For severe symptoms such as chest pain, breathing trouble, or fainting, seek immediate emergency care.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ClearChart — Built for clearer patient-doctor conversations.</span>
+      <span>100% local processing by default • Educational use only</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Term Popover -->
+  <div id="termPopover" class="term-popover no-print" role="dialog" aria-label="Term explanation" hidden>
+    <div class="popover-head">
+      <span class="badge-cat" id="popoverCategory"></span>
+      <button class="icon-btn sm" id="closePopoverBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <h4 id="popoverTerm"></h4>
+    <p class="popover-plain" id="popoverPlain"></p>
+    <p class="popover-detail" id="popoverDetail"></p>
+    <button class="btn btn-primary btn-sm full-w" id="popoverAskBtn" type="button">Ask Chatbot About This</button>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop no-print" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Chatbot Engine &amp; Privacy Settings</h3>
+        <button class="icon-btn sm" id="closeSettingsBtn" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">
+          By default, ClearChart runs <strong>100% locally</strong> with its built-in medical glossary and TF-IDF FAQ retrieval engine—zero API keys needed and maximum privacy. Optionally, connect a live AI model for free-form conversational replies.
+        </p>
+
+        <div class="form-group">
+          <label for="llmProvider">Chatbot Engine</label>
+          <select id="llmProvider">
+            <option value="local">Local Smart Engine (Default — Private &amp; Offline)</option>
+            <option value="ollama">Ollama (Local LLM Server)</option>
+            <option value="openai">OpenAI API</option>
+            <option value="gemini">Google Gemini API</option>
+          </select>
+        </div>
+
+        <div id="llmExtraFields" hidden>
+          <div class="form-group" id="llmUrlGroup" hidden>
+            <label for="llmBaseUrl">Ollama Base URL</label>
+            <input type="text" id="llmBaseUrl" placeholder="http://localhost:11434" />
+          </div>
+          <div class="form-group" id="llmKeyGroup" hidden>
+            <label for="llmApiKey">API Key (stored only in your browser session)</label>
+            <input type="password" id="llmApiKey" placeholder="Paste your API key..." />
+          </div>
+          <div class="form-group" id="llmModelGroup">
+            <label for="llmModel">Model Name (optional)</label>
+            <input type="text" id="llmModel" placeholder="e.g., llama3.2, gpt-4o-mini, or gemini-2.0-flash" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" id="resetSettingsBtn" type="button">Reset to Local</button>
+        <button class="btn btn-primary btn-sm" id="saveSettingsBtn" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
