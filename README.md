@@ -6,6 +6,19 @@ ClearChart is a **privacy-first local web app** that parses complex, jargon-heav
 
 ---
 
+## Screenshots
+
+### Landing Page — Upload, Paste & Fictional Sample Reports
+![ClearChart landing page with frosted navbar, upload/paste card, reading-level toggle, and 4 sample reports](screenshots/home.png)
+
+### Lab Results — Visual Range Gauge Bars & Reading-Level Summary
+![ClearChart Lab Results view showing overview stats, Grade 7.7 to 6.8 reading improvement, and color-coded range gauge bars](screenshots/labs.png)
+
+### Side-by-Side Translator & Report-Grounded FAQ Chatbot
+![ClearChart Side-by-Side comparison with underlined medical terms alongside the Report FAQ Assistant citing the user's LDL result](screenshots/side-by-side-chat.png)
+
+---
+
 ## Key Features
 
 - **Smart Report Parser & File Uploads:** Paste raw clinical text or upload `.txt`, `.csv`, `.json` (nested JSON flattened automatically), or text-based `.pdf` files (up to 5 MB).
@@ -37,6 +50,7 @@ ClearChart-Medical-Translator/
 │       ├── api.js              # REST API fetch client
 │       └── app.js              # Interactive UI, XSS-safe escaping, popovers, chat & exports
 ├── sample_uploads/             # Ready-to-test .txt, .csv, .json, and compressed .pdf files
+├── screenshots/                # UI screenshots displayed in this README
 ├── tests/
 │   ├── test_app.py             # 8 end-to-end integration tests
 │   └── test_comprehensive.py   # 18 unit, schema, boundary, security & differential tests
